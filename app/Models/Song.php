@@ -16,4 +16,10 @@ class Song extends Model
             'file_path',
             'duration',
         ];
+
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

@@ -4,8 +4,15 @@
 
 @section('content')
     <div class="container mx-auto p-6">
-        <h1 class="text-2xl font-bold text-gray-800 mb-6">🎵 داشبورد رادیو</h1>
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">🎵 داشبورد رادیو</h1>
 
+            <!-- دکمه آپلود آهنگ -->
+            <a href="{{ route('radio.uploadForm') }}"
+               class="px-4 py-2 btn btn-danger  rounded-lg shadow ">
+                ➕ آپلود آهنگ جدید
+            </a>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
             <!-- کاربران -->

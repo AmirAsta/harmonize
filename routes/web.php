@@ -16,5 +16,6 @@ Route::group(['prefix' => 'radio', 'as' => 'radio.'], function () {
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/dashboard', [RadioController::class, 'dashboard'])->name('dashboard');
-
+    Route::get('upload', [RadioController::class, 'uploadForm'])->name('uploadForm');
+    Route::post('upload', [RadioController::class, 'uploadSong'])->name('upload');
 });

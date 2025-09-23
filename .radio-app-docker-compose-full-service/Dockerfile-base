@@ -1,0 +1,26 @@
+FROM hub.hamdocker.ir/php:8.2-fpm
+
+WORKDIR /app
+
+# Install system dependencies including Oniguruma
+RUN apt-get update && apt-get install -y \
+    git curl unzip zip \
+    libpng-dev libjpeg-dev libfreetype6-dev \
+    libzip-dev libxml2-dev libonig-dev \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install PHP extensions required by Laravel
+RUN docker-php-ext-install \
+    pdo_mysql mbstring exif bcmath gd zip xml
+
+# Install Composer globally
+RUN curl -sS https://getcomposer.org/installer | php \
+    -- --install-dir=/usr/local/bin --filename=composer
+
+# Fix permissions
+RUN chown -R www-data:www-data /app \
+    && chmod -R 755 /app
+
+# Expose port matching artisan serve
+EXPOSE 8008

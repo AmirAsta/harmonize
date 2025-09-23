@@ -1,0 +1,47 @@
+services:
+  radio-backend:
+    build:
+      context: ..
+      dockerfile: .radio-app-docker-compose-full-service/Dockerfile-base
+    restart: unless-stopped
+    working_dir: /app
+    ports:
+      - "9000:8008"
+    volumes:
+      - ../:/app
+    command: php artisan serve --host 0.0.0.0 --port 8008
+
+  queue:
+    build:
+      context: ..
+      dockerfile: .radio-app-docker-compose-full-service/Dockerfile-base
+    tty: true
+    working_dir: /app
+    volumes:
+      - ../:/app
+    command: sh -c "make queue_dev"
+
+  db:
+    image: mysql:8.0.33
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: radio_music
+      MYSQL_ROOT_PASSWORD: password
+    ports:
+      - "3311:3306"
+    volumes:
+      - db-mysql:/var/lib/mysql
+
+  phpmyadmin:
+    image: hub.hamdocker.ir/phpmyadmin/phpmyadmin
+    depends_on:
+      - db
+    restart: unless-stopped
+    ports:
+      - 8080:80
+    environment:
+      PMA_HOST: db
+
+volumes:
+  db-mysql:
+    driver: local

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Radio\AuthController;
+use App\Http\Controllers\Radio\RadioController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -14,7 +15,6 @@ Route::group(['prefix' => 'radio', 'as' => 'radio.'], function () {
     Route::post('login', [AuthController::class, 'login'])->name('login.submit');
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('dashboard', function () {
-        return view('radio.dashboard');
-    })->middleware('auth')->name('dashboard');
+    Route::get('/dashboard', [RadioController::class, 'dashboard'])->name('dashboard');
+
 });

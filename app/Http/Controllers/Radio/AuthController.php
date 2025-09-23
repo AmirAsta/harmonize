@@ -18,11 +18,11 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'mobile' => 'required',
+            'name' => 'required',
             'password' => 'required',
         ]);
 
-        $user = User::where('mobile', $request->mobile)->first();
+        $user = User::where('name', $request->name)->first();
 
         if ($user && Hash::check($request->password, $user->password)) {
             Auth::login($user);

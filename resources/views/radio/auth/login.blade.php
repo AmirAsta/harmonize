@@ -20,8 +20,8 @@
     <form method="POST" action="{{ route('radio.login.submit') }}">
         @csrf
         <div class="mb-3">
-            <label for="mobile" class="form-label">شماره موبایل</label>
-            <input type="text" class="form-control" id="mobile" name="mobile" required>
+            <label for="name" class="form-label">شماره موبایل</label>
+            <input type="text" class="form-control" id="name" name="name" required>
         </div>
 
         <div class="mb-3">
